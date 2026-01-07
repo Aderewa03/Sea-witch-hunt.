@@ -1,0 +1,71 @@
+/* ------------------- BODY & BACKGROUND ------------------- */
+body { 
+    background: url("./sea-witchhunt-bg-4k.png") center/cover no-repeat fixed;
+    cursor: url("./target.png"), auto;
+    margin: 0;
+    overflow: hidden; /* keep witches inside view */
+    font-family: gameFont, sans-serif;
+}
+
+/* ------------------- FONT ------------------- */
+@font-face{
+    font-family: gameFont;
+    src: url("./game-font.otf");
+}
+
+/* ------------------- GAME TITLE ------------------- */
+#gameTitle{
+    font-family: gameFont, sans-serif;
+    color: #ffe600;
+    text-align: center;
+    font-size: 5vw; /* responsive font based on viewport width */
+    text-shadow: 2px 2px 5px #000;
+    margin: 2vh 0 0 0; /* responsive margin using viewport height */
+}
+
+/* ------------------- HUD ------------------- */
+#hud{
+    position: fixed;
+    top: 8vh; /* distance from top scales with screen height */
+    left: 2vw; /* distance from left scales with screen width */
+    color: white;
+    font-family: gameFont, sans-serif;
+    font-size: 2.5vw; /* responsive font size */
+    z-index: 9999;
+}
+
+/* ------------------- FLOATING BUBBLES ------------------- */
+.bubble{
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    pointer-events: none;
+    animation: floatUp linear infinite;
+}
+
+/* ------------------- BUBBLE ANIMATION ------------------- */
+@keyframes floatUp{
+    0% { transform: translateY(0px); opacity: 0.7;}
+    100% { transform: translateY(-50vh); opacity: 0;} /* height scaled to viewport */
+}
+
+/* ------------------- MEDIA QUERIES ------------------- */
+/* Smaller screens (mobile) */
+@media (max-width: 768px) {
+    #gameTitle {
+        font-size: 8vw;
+    }
+    #hud {
+        font-size: 4vw;
+    }
+}
+
+/* Very small screens (phones) */
+@media (max-width: 480px) {
+    #gameTitle {
+        font-size: 10vw;
+    }
+    #hud {
+        font-size: 5vw;
+    }
+}
